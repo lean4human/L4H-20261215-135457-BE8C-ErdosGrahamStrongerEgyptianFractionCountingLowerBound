@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every positive integer $n$, let $F(n)$ count the tuples of positive integer denominators\n$$\n1\\le x_1<\\cdots<x_n,\\qquad \\sum_{i=1}^n\\frac{1}{x_i}=1.\n$$",
+      "id": "en-count",
+      "lean_fragment": "noncomputable def e148RepresentationCount (n : ℕ) : ℕ :=\n  {x : Fin n → ℕ | (∀ i, 0 < x i) ∧ StrictMono x ∧\n    Finset.sum Finset.univ (fun i => (1 : ℚ) / (x i : ℚ)) = 1}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个正整数 $n$，令 $F(n)$ 为满足下列条件的正整数分母组的个数：\n$$\n1\\le x_1<\\cdots<x_n,\\qquad \\sum_{i=1}^n\\frac{1}{x_i}=1.\n$$",
+      "id": "zh-count",
+      "lean_fragment": "noncomputable def e148RepresentationCount (n : ℕ) : ℕ :=\n  {x : Fin n → ℕ | (∀ i, 0 < x i) ∧ StrictMono x ∧\n    Finset.sum Finset.univ (fun i => (1 : ℚ) / (x i : ℚ)) = 1}.ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $u_1=1$, let $u_{j+1}=u_j(u_j+1)$ for $j\\ge 1$, and let\n$$\nc_0=\\lim_{j\\to\\infty} u_j^{1/2^j}=1.264085\\ldots .\n$$",
+      "id": "en-vardi",
+      "lean_fragment": "/-- The sequence indexed from zero, so that the book's u at index n + 1 is `e148U n`. -/\ndef e148U : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => e148U n * (e148U n + 1)\n\n/-- The Vardi limit in Erdős and Graham, with the index shifted by one. -/\nnoncomputable def e148VardiLimit : ℝ :=\n  Filter.limUnder Filter.atTop fun n : ℕ =>\n    Real.rpow (e148U n : ℝ) ((1 / 2 : ℝ) ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "令 $u_1=1$，对 $j\\ge 1$ 令 $u_{j+1}=u_j(u_j+1)$，并取\n$$\nc_0=\\lim_{j\\to\\infty}u_j^{1/2^j}=1.264085\\ldots .\n$$",
+      "id": "zh-vardi",
+      "lean_fragment": "/-- The sequence indexed from zero, so that the book's u at index n + 1 is `e148U n`. -/\ndef e148U : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => e148U n * (e148U n + 1)\n\n/-- The Vardi limit in Erdős and Graham, with the index shifted by one. -/\nnoncomputable def e148VardiLimit : ℝ :=\n  Filter.limUnder Filter.atTop fun n : ℕ =>\n    Real.rpow (e148U n : ℝ) ((1 / 2 : ℝ) ^ (n + 1))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every real $\\varepsilon>0$ there is a positive integer $N(\\varepsilon)$ such that, for every integer $n\\ge N(\\varepsilon)$,",
+      "id": "en-eventually",
+      "lean_fragment": "    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对每个实数 $\\varepsilon>0$，是否都存在正整数 $N(\\varepsilon)$，使得每个整数 $n\\ge N(\\varepsilon)$ 都满足",
+      "id": "zh-eventually",
+      "lean_fragment": "    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(n)>c_0^{\\,2^{n(1-\\varepsilon)}}\\,?\n$$",
+      "id": "en-strict-bound",
+      "lean_fragment": "        Real.rpow e148VardiLimit (Real.rpow 2 ((n : ℝ) * (1 - ε))) <\n          (e148RepresentationCount n : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nF(n)>c_0^{\\,2^{n(1-\\varepsilon)}}\\,?\n$$",
+      "id": "zh-strict-bound",
+      "lean_fragment": "        Real.rpow e148VardiLimit (Real.rpow 2 ((n : ℝ) * (1 - ε))) <\n          (e148RepresentationCount n : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e6040965153b85bdd2190c26cddb7fc969e78ce2",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target counts strictly increasing positive denominator tuples by their exact rational reciprocal sum. It defines the Vardi constant with the book’s index convention and states the proposed lower bound for every sufficiently large length at each positive error parameter.",
+      "credit": "Paul Erdős and Ronald L. Graham proposed the stronger lower bound in Section 4 of their 1980 book. Thomas F. Bloom and Wouter van Doorn established linear order for the double logarithm, which OpenAI also formalized with unspecified positive comparison constants. Christian Elsholtz and Stefan Planitzer obtained an upper bound that also applies when denominators may repeat.",
+      "motivation": "Erdős and Graham asked how rapidly the number of ways to write one as a sum of distinct unit fractions grows. Their proposed lower bound, together with the classical upper bound, would make the natural double logarithm divided by the number of terms converge to the natural logarithm of two.",
+      "statement": "For every positive integer $n$, let $F(n)$ count the tuples of positive integer denominators\n$$\n1\\le x_1<\\cdots<x_n,\\qquad \\sum_{i=1}^n\\frac{1}{x_i}=1.\n$$\nLet $u_1=1$, let $u_{j+1}=u_j(u_j+1)$ for $j\\ge 1$, and let\n$$\nc_0=\\lim_{j\\to\\infty} u_j^{1/2^j}=1.264085\\ldots .\n$$\nIs it true that for every real $\\varepsilon>0$ there is a positive integer $N(\\varepsilon)$ such that, for every integer $n\\ge N(\\varepsilon)$,\n$$\nF(n)>c_0^{\\,2^{n(1-\\varepsilon)}}\\,?\n$$",
+      "title": "Erdős and Graham’s stronger lower bound for Egyptian fraction representations of one"
+    },
+    "zh": {
+      "contribution": "Lean 目标按精确的有理数倒数和计数严格递增的正整数分母组，按原书下标约定定义瓦尔迪常数，并明确每个正误差参数所对应的最终下界。",
+      "credit": "保罗·埃尔德什与罗纳德·格雷厄姆于 1980 年在原书第 4 节提出更强下界。托马斯·布卢姆与沃特·范多恩证明双对数的线性量级，OpenAI 也形式化了带未指定正比较常数的这一量级。克里斯蒂安·埃尔斯霍尔茨与斯特凡·普拉尼策给出了允许分母重复的上界。",
+      "motivation": "埃尔德什与格雷厄姆问，把一写成恰好若干个互异单位分数的方式有多少。他们提出的下界若成立，结合经典上界，可确定表示数取两次自然对数再除以项数后的极限为二的自然对数。",
+      "statement": "对每个正整数 $n$，令 $F(n)$ 为满足下列条件的正整数分母组的个数：\n$$\n1\\le x_1<\\cdots<x_n,\\qquad \\sum_{i=1}^n\\frac{1}{x_i}=1.\n$$\n令 $u_1=1$，对 $j\\ge 1$ 令 $u_{j+1}=u_j(u_j+1)$，并取\n$$\nc_0=\\lim_{j\\to\\infty}u_j^{1/2^j}=1.264085\\ldots .\n$$\n对每个实数 $\\varepsilon>0$，是否都存在正整数 $N(\\varepsilon)$，使得每个整数 $n\\ge N(\\varepsilon)$ 都满足\n$$\nF(n)>c_0^{\\,2^{n(1-\\varepsilon)}}\\,?\n$$",
+      "title": "埃尔德什与格雷厄姆关于一的埃及分数表示数的更强下界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-135457-BE8C-ErdosGrahamStrongerEgyptianFractionCountingLowerBound",
+  "review_scope": {
+    "boundary_cases": "F(0)=0、F(1)=1、F(2)=0。小项数由最终阈值处理，n=N 在范围内。ε=1 时下界为 c₀，ε>1 时下界介于 1 与 c₀。极限序列的初值和首个根指数分别是 1 与 1/2。",
+    "correspondence": {
+      "conclusion": "对每个这样的 n 严格成立 F(n)>c₀^(2^(n(1−ε)))。每层幂的底数和指数、实数类型及不等号方向均与冻结目标对应。",
+      "correspondence": "有限分母集合和严格递增枚举一一对应。以 j=n+1 重索引，Lean 根幂列保持原书指数。正文与假设每语各 13 处公式均由站点固定 KaTeX 0.19.1 严格模式渲染。",
+      "definitions": "中英文的严格正分母组、精确倒数和、F(n)、从 1 起的 u_j 递推与 c₀ 的根幂极限，分别对应 Lean 的 e148RepresentationCount、e148U 和 e148VardiLimit。",
+      "hypotheses": "每个实数 ε>0 对应一个正整数 N，比较所有 n≥N 的长度。严格顺序、正整数分母与倒数和为 1 是计数对象的成员条件。",
+      "reviewer": "site-review-ggoc27ohqxdoS_NrLDdtEaNxCPWk1XMtgZ_5cIms45o",
+      "scope": "本命题固定原书明确提出的下界子问。对一般估计的请求属于其来源背景，同页的非严格分母版本和其余提问属于其他对象。",
+      "source_statement": "1980 年原书第 4 节印刷第 32 页，PDF 第 28 页。原页定义严格递增表示集 𝒳ₙ，并在旧上下界之后写道 “Perhaps the lower bound can be replaced by c₀^{2^{n(1−ε)}}.”"
+    },
+    "dependencies": "数学对应只用冻结 Lean 中引入的 Mathlib 定义与原书的精确候选式。Bloom–van Doorn 附录 A.2 核对常数归一化和有限性。已有双对数量级与改进上界用于说明文献覆盖。",
+    "domains": "n、N 和分母属自然数，目标只覆盖 n≥N≥1，分母逐项正。有限指标 Fin n 确定长度，等式发生在 ℚ；ε、c₀、两层幂及比较发生在 ℝ。",
+    "nonvacuity": "正自然数的任何尾段都非空，计数对固定 n 有限，c₀ 的极限存在且 c₀>1。F(n)≥2 从 n=4 起可由分拆最大分母得到，因此双对数可用于最终比较。证明该闭合命题或其否定即可回答子问。",
+    "preparer": "site-publication-e6040965153b85bdd2190c26cddb7fc969e78ce2",
+    "reviewer": "site-review-ggoc27ohqxdoS_NrLDdtEaNxCPWk1XMtgZ_5cIms45o",
+    "source_sha256": "ef42dc72b3956a9f815f359bd820bb9211cab1d97ab6f8aa89134ee1e120c410",
+    "target_digest": "7ffa12a25af7dd9616f6eaa4e55acfe5ffc08c9c2773f4052e7b062bb8f9fee0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald L. Graham"
+    ],
+    "locator": "Section 4, Unit Fractions, printed p. 32 (PDF p. 28), the proposed replacement for the lower bound on the number of representations of one.",
+    "path": "README.md",
+    "prior_credit": "Erdős and Graham proposed the stronger lower bound in their 1980 book. OpenAI proved linear order for the double logarithm of the count with unspecified positive comparison constants. Bloom and van Doorn give a written proof of that order in Theorem 2 and Appendix A.2 and discuss the unresolved constants in Section 5.",
+    "revision": "e6040965153b85bdd2190c26cddb7fc969e78ce2",
+    "sha256": "ef42dc72b3956a9f815f359bd820bb9211cab1d97ab6f8aa89134ee1e120c410"
+  },
+  "source_digest": "ef42dc72b3956a9f815f359bd820bb9211cab1d97ab6f8aa89134ee1e120c410",
+  "sources": {
+    "README.md": {
+      "sha256": "ef42dc72b3956a9f815f359bd820bb9211cab1d97ab6f8aa89134ee1e120c410"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The sequence indexed from zero, so that the book's u at index n + 1 is `e148U n`. -/\ndef e148U : ℕ → ℕ\n  | 0 => 1\n  | n + 1 => e148U n * (e148U n + 1)\n\n/-- The Vardi limit in Erdős and Graham, with the index shifted by one. -/\nnoncomputable def e148VardiLimit : ℝ :=\n  Filter.limUnder Filter.atTop fun n : ℕ =>\n    Real.rpow (e148U n : ℝ) ((1 / 2 : ℝ) ^ (n + 1))\n\n/-- Count the positive, strictly increasing denominator tuples whose reciprocals sum to one. -/\nnoncomputable def e148RepresentationCount (n : ℕ) : ℕ :=\n  {x : Fin n → ℕ | (∀ i, 0 < x i) ∧ StrictMono x ∧\n    Finset.sum Finset.univ (fun i => (1 : ℚ) / (x i : ℚ)) = 1}.ncard\n\ndef wishpool_target_prop : Prop :=\n    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        Real.rpow e148VardiLimit (Real.rpow 2 ((n : ℝ) * (1 - ε))) <\n          (e148RepresentationCount n : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "7ffa12a25af7dd9616f6eaa4e55acfe5ffc08c9c2773f4052e7b062bb8f9fee0"
+  },
+  "target_id": "proposition"
+}
