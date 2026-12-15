@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "7ffa12a25af7dd9616f6eaa4e55acfe5ffc08c9c2773f4052e7b062bb8f9fee0",
-      "source": {
-        "revision": "e6040965153b85bdd2190c26cddb7fc969e78ce2",
-        "path": "README.md",
-        "sha256": "ef42dc72b3956a9f815f359bd820bb9211cab1d97ab6f8aa89134ee1e120c410",
-        "authors": [
-          "Paul Erdős",
-          "Ronald L. Graham"
-        ],
-        "locator": "Section 4, Unit Fractions, printed p. 32 (PDF p. 28), the proposed replacement for the lower bound on the number of representations of one.",
-        "prior_credit": "Erdős and Graham proposed the stronger lower bound in their 1980 book. OpenAI proved linear order for the double logarithm of the count with unspecified positive comparison constants. Bloom and van Doorn give a written proof of that order in Theorem 2 and Appendix A.2 and discuss the unresolved constants in Section 5."
-      },
       "reading": {
         "en": {
           "statement": "For every positive integer $n$, let $F(n)$ count the tuples of positive integer denominators\n$$\n1\\le x_1<\\cdots<x_n,\\qquad \\sum_{i=1}^n\\frac{1}{x_i}=1.\n$$\nLet $u_1=1$, let $u_{j+1}=u_j(u_j+1)$ for $j\\ge 1$, and let\n$$\nc_0=\\lim_{j\\to\\infty} u_j^{1/2^j}=1.264085\\ldots .\n$$\nIs it true that for every real $\\varepsilon>0$ there is a positive integer $N(\\varepsilon)$ such that, for every integer $n\\ge N(\\varepsilon)$,\n$$\nF(n)>c_0^{\\,2^{n(1-\\varepsilon)}}\\,?\n$$",
@@ -36,7 +23,44 @@
           "title": "埃尔德什与格雷厄姆关于一的埃及分数表示数的更强下界猜想",
           "value": "该命题固定原书建议的下界，明确表示数和每个正误差参数对应的最终阈值。结合经典上界，它若成立即可确定表示数的双对数的线性主项系数。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "F(0)=0、F(1)=1、F(2)=0。小项数由最终阈值处理，n=N 在范围内。ε=1 时下界为 c₀，ε>1 时下界介于 1 与 c₀。极限序列的初值和首个根指数分别是 1 与 1/2。",
+        "correspondence": {
+          "conclusion": "对每个这样的 n 严格成立 F(n)>c₀^(2^(n(1−ε)))。每层幂的底数和指数、实数类型及不等号方向均与冻结目标对应。",
+          "correspondence": "有限分母集合和严格递增枚举一一对应。以 j=n+1 重索引，Lean 根幂列保持原书指数。正文与假设每语各 13 处公式均由站点固定 KaTeX 0.19.1 严格模式渲染。",
+          "definitions": "中英文的严格正分母组、精确倒数和、F(n)、从 1 起的 u_j 递推与 c₀ 的根幂极限，分别对应 Lean 的 e148RepresentationCount、e148U 和 e148VardiLimit。",
+          "hypotheses": "每个实数 ε>0 对应一个正整数 N，比较所有 n≥N 的长度。严格顺序、正整数分母与倒数和为 1 是计数对象的成员条件。",
+          "reviewer": "site-review-ggoc27ohqxdoS_NrLDdtEaNxCPWk1XMtgZ_5cIms45o",
+          "scope": "本命题固定原书明确提出的下界子问。对一般估计的请求属于其来源背景，同页的非严格分母版本和其余提问属于其他对象。",
+          "source_statement": "1980 年原书第 4 节印刷第 32 页，PDF 第 28 页。原页定义严格递增表示集 𝒳ₙ，并在旧上下界之后写道 “Perhaps the lower bound can be replaced by c₀^{2^{n(1−ε)}}.”"
+        },
+        "dependencies": "数学对应只用冻结 Lean 中引入的 Mathlib 定义与原书的精确候选式。Bloom–van Doorn 附录 A.2 核对常数归一化和有限性。已有双对数量级与改进上界用于说明文献覆盖。",
+        "domains": "n、N 和分母属自然数，目标只覆盖 n≥N≥1，分母逐项正。有限指标 Fin n 确定长度，等式发生在 ℚ；ε、c₀、两层幂及比较发生在 ℝ。",
+        "evidence": {
+          "audit_sha256": "17a2edcfcf524836aaa4924f53c18cff44ef4d0d1f8d1e3df419d86091a1befb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "60811264844318ebd86ec2434b1098946455ed5c496c964fc5032d3b0c08a70f"
+        },
+        "nonvacuity": "正自然数的任何尾段都非空，计数对固定 n 有限，c₀ 的极限存在且 c₀>1。F(n)≥2 从 n=4 起可由分拆最大分母得到，因此双对数可用于最终比较。证明该闭合命题或其否定即可回答子问。",
+        "preparer": "site-publication-e6040965153b85bdd2190c26cddb7fc969e78ce2",
+        "reviewer": "site-review-ggoc27ohqxdoS_NrLDdtEaNxCPWk1XMtgZ_5cIms45o",
+        "source_sha256": "ef42dc72b3956a9f815f359bd820bb9211cab1d97ab6f8aa89134ee1e120c410",
+        "target_digest": "7ffa12a25af7dd9616f6eaa4e55acfe5ffc08c9c2773f4052e7b062bb8f9fee0"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Ronald L. Graham"
+        ],
+        "locator": "Section 4, Unit Fractions, printed p. 32 (PDF p. 28), the proposed replacement for the lower bound on the number of representations of one.",
+        "path": "README.md",
+        "prior_credit": "Erdős and Graham proposed the stronger lower bound in their 1980 book. OpenAI proved linear order for the double logarithm of the count with unspecified positive comparison constants. Bloom and van Doorn give a written proof of that order in Theorem 2 and Appendix A.2 and discuss the unresolved constants in Section 5.",
+        "revision": "e6040965153b85bdd2190c26cddb7fc969e78ce2",
+        "sha256": "ef42dc72b3956a9f815f359bd820bb9211cab1d97ab6f8aa89134ee1e120c410"
+      },
+      "state": "ready",
+      "target_digest": "7ffa12a25af7dd9616f6eaa4e55acfe5ffc08c9c2773f4052e7b062bb8f9fee0"
     }
   }
 }
