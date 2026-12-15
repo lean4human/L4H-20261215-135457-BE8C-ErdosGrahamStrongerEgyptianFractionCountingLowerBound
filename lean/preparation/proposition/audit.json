@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "零分母被正性排除。n=0 时空和为 0，Lean 计为 0，目标只比较 n≥1。F(1)=1，唯一组为 (1)。F(2)=0，因为含 1 的两项和超过 1，且从 2 起的两项严格递增时和小于 1。",
+      "clause": "en-count",
+      "conclusion": "每个合格的分母集合有唯一的严格递增枚举，故 Set.ncard 与原书 |𝒳ₙ| 一致，且计数嵌入 ℝ 保留大小。",
+      "definitions": "F(n) 是满足条件的分母组的基数。Fin n → ℕ 恰给 n 个分母，集合谓词逐项规定 0 < x i、StrictMono x，并在 ℚ 上用 Finset.univ 求和。",
+      "dependencies": "Mathlib 的 Fin、StrictMono、Finset.sum、ℚ 与 Set.ncard。分母有限性也见 Bloom–van Doorn 附录 A.2 引理 9。",
+      "hypotheses": "自然数分母至少为 1，严格递增使其两两不同。有理数倒数和精确等于 1。",
+      "nonvacuity": "对固定 n，若还剩 m 项且待补正余量 r，下一分母至多为 m/r，所以有限分支递推给出有限组数，ncard 取普通有限基数。n=3 时 (2,3,6) 给出一组。",
+      "quantifiers": "对每个正长度 n，遍历 Fin n 中的所有位置。逐项检验分母正性。",
+      "scope_and_credit": "对应 Erdős–Graham 印刷第 32 页定义的 𝒳ₙ。该页另提到允许相等分母的 𝒳′ₙ，本命题沿用严格递增对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零分母被正性排除。n=0 时空和为 0，Lean 计为 0，目标只比较 n≥1。F(1)=1，唯一组为 (1)。F(2)=0，因为含 1 的两项和超过 1，且从 2 起的两项严格递增时和小于 1。",
+      "clause": "zh-count",
+      "conclusion": "每个合格的分母集合有唯一的严格递增枚举，故 Set.ncard 与原书 |𝒳ₙ| 一致，且计数嵌入 ℝ 保留大小。",
+      "definitions": "F(n) 是满足条件的分母组的基数。Fin n → ℕ 恰给 n 个分母，集合谓词逐项规定 0 < x i、StrictMono x，并在 ℚ 上用 Finset.univ 求和。",
+      "dependencies": "Mathlib 的 Fin、StrictMono、Finset.sum、ℚ 与 Set.ncard。分母有限性也见 Bloom–van Doorn 附录 A.2 引理 9。",
+      "hypotheses": "自然数分母至少为 1，严格递增使其两两不同。有理数倒数和精确等于 1。",
+      "nonvacuity": "对固定 n，若还剩 m 项且待补正余量 r，下一分母至多为 m/r，所以有限分支递推给出有限组数，ncard 取普通有限基数。n=3 时 (2,3,6) 给出一组。",
+      "quantifiers": "对每个正长度 n，遍历 Fin n 中的所有位置。逐项检验分母正性。",
+      "scope_and_credit": "对应 Erdős–Graham 印刷第 32 页定义的 𝒳ₙ。该页另提到允许相等分母的 𝒳′ₙ，本命题沿用严格递增对象。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0,1,2 的 Lean 项为 1,2,6，对应 j=1,2,3，根指数为 1/2,1/4,1/8。若给同一零起点序列用 1/2^n，极限是 c₀²，约 1.5979102。",
+      "clause": "en-vardi",
+      "conclusion": "Filter.limUnder Filter.atTop 取该实根幂列的真正极限 c₀。冻结稿沿用原页四舍五入的十进制提示 1.264085…，实际前缀为 1.2640847353…，常数以极限为准。",
+      "definitions": "e148U 0=1，e148U(n+1)=e148U(n)·(e148U(n)+1)。由 e148U(n)=u_{n+1}，Lean 的根幂指数 (1/2)^(n+1) 正是 1/2^j。",
+      "dependencies": "Mathlib 的实幂和 Filter.limUnder。原页给根幂极限和数值，Bloom–van Doorn 附录 A.2 明写一基递推，Elsholtz–Planitzer 注 3 说明零基归一化的有界单调性。",
+      "hypotheses": "各项是正整数，实数底数为正。分数 1/2 由 ℝ 标注固定为实数，指数中的自然数 n+1 对应移位。",
+      "nonvacuity": "设 a_j=2^(-j)ln u_j。其相邻差为 2^(-(j+1))ln(1+1/u_j)，为正且由 2^(-(j+1))ln 2 上界控制。几何级数保证收敛，u₂=2 又给 c₀≥2^(1/4)>1。",
+      "quantifiers": "题面从 j=1 起递推，对所有 j≥1 取下一项，极限沿 j→∞。Lean 索引从 n=0 起，原书 j 对应 n+1。",
+      "scope_and_credit": "Erdős–Graham 第 32 页的 c₀ 归一化与双语题面一致。Elsholtz–Planitzer 使用平方后的常数，引用其上界时须换底。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0,1,2 的 Lean 项为 1,2,6，对应 j=1,2,3，根指数为 1/2,1/4,1/8。若给同一零起点序列用 1/2^n，极限是 c₀²，约 1.5979102。",
+      "clause": "zh-vardi",
+      "conclusion": "Filter.limUnder Filter.atTop 取该实根幂列的真正极限 c₀。冻结稿沿用原页四舍五入的十进制提示 1.264085…，实际前缀为 1.2640847353…，常数以极限为准。",
+      "definitions": "e148U 0=1，e148U(n+1)=e148U(n)·(e148U(n)+1)。由 e148U(n)=u_{n+1}，Lean 的根幂指数 (1/2)^(n+1) 正是 1/2^j。",
+      "dependencies": "Mathlib 的实幂和 Filter.limUnder。原页给根幂极限和数值，Bloom–van Doorn 附录 A.2 明写一基递推，Elsholtz–Planitzer 注 3 说明零基归一化的有界单调性。",
+      "hypotheses": "各项是正整数，实数底数为正。分数 1/2 由 ℝ 标注固定为实数，指数中的自然数 n+1 对应移位。",
+      "nonvacuity": "设 a_j=2^(-j)ln u_j。其相邻差为 2^(-(j+1))ln(1+1/u_j)，为正且由 2^(-(j+1))ln 2 上界控制。几何级数保证收敛，u₂=2 又给 c₀≥2^(1/4)>1。",
+      "quantifiers": "题面从 j=1 起递推，对所有 j≥1 取下一项，极限沿 j→∞。Lean 索引从 n=0 起，原书 j 对应 n+1。",
+      "scope_and_credit": "Erdős–Graham 第 32 页的 c₀ 归一化与双语题面一致。Elsholtz–Planitzer 使用平方后的常数，引用其上界时须换底。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包含 n=N。ε=0 以及负 ε 在前提之外，ε=1 和 ε>1 都在量词范围内。",
+      "clause": "en-eventually",
+      "conclusion": "整个尾段同时满足下一审核条款的严格不等式。命题的否定是存在某个 ε>0，使每个正阈值之后都有违反严格下界的 n。",
+      "definitions": "N(ε) 是存在量化的最终阈值，不需显式公式。Lean 以 1≤N 将阈值限定为正，并用 N≤n 指定含起点的尾段。",
+      "dependencies": "依赖正自然数与正实数的顺序和同一计数定义。原书的渐近措辞提供量词解释。",
+      "hypotheses": "ε>0 是参数的唯一限制。比较时 n 为正整数，由 1≤N≤n 推出。",
+      "nonvacuity": "对每个有限正阈值，n=N 以及更大的自然数都在尾段。阈值前置于 n，因此任意大的一串命中值并不足以满足命题。",
+      "quantifiers": "先对每个实数 ε 量化，在 0<ε 时选正自然数 N，再对所有 n≥N 的自然数量化。N 可以依赖固定的 ε。",
+      "scope_and_credit": "印刷第 32 页写出候选替代式，逐个固定 ε 的最终量词由双语题面显式展开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "包含 n=N。ε=0 以及负 ε 在前提之外，ε=1 和 ε>1 都在量词范围内。",
+      "clause": "zh-eventually",
+      "conclusion": "整个尾段同时满足下一审核条款的严格不等式。命题的否定是存在某个 ε>0，使每个正阈值之后都有违反严格下界的 n。",
+      "definitions": "N(ε) 是存在量化的最终阈值，不需显式公式。Lean 以 1≤N 将阈值限定为正，并用 N≤n 指定含起点的尾段。",
+      "dependencies": "依赖正自然数与正实数的顺序和同一计数定义。原书的渐近措辞提供量词解释。",
+      "hypotheses": "ε>0 是参数的唯一限制。比较时 n 为正整数，由 1≤N≤n 推出。",
+      "nonvacuity": "对每个有限正阈值，n=N 以及更大的自然数都在尾段。阈值前置于 n，因此任意大的一串命中值并不足以满足命题。",
+      "quantifiers": "先对每个实数 ε 量化，在 0<ε 时选正自然数 N，再对所有 n≥N 的自然数量化。N 可以依赖固定的 ε。",
+      "scope_and_credit": "印刷第 32 页写出候选替代式，逐个固定 ε 的最终量词由双语题面显式展开。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε=1 时右侧下界是 c₀，ε>1 时下界介于 1 与 c₀ 之间。两种情况下指数仍由实幂定义。",
+      "clause": "en-strict-bound",
+      "conclusion": "c₀^(2^(n(1−ε))) < F(n)，与双语的 F(n)>c₀^(2^(n(1−ε))) 是同一严格方向。先得全体 ε 的非严格版本时，取 ε/2 即推出该严格式。",
+      "definitions": "Lean 的内层 Real.rpow 2 使用 (n : ℝ)·(1−ε)，外层 Real.rpow 以 e148VardiLimit 为底，计数嵌入 ℝ。",
+      "dependencies": "双对数给出 ln ln F(n) > n(1−ε)ln 2 + ln ln c₀。结合原书上界，所问等价于归一化双对数趋于 ln 2。",
+      "hypotheses": "底数 2 和 c₀ 都为正，且 c₀>1。长度和误差范围沿用上一条。",
+      "nonvacuity": "n=4 时 (2,3,7,42) 和 (2,3,8,24) 都合格。反复把最大分母 d 换成 d+1 与 d(d+1) 保持严格递增且可从末两项恢复 d，因此 F(n)≥2 对 n≥4 成立。该事实处理 ε≥1，强下界的问题落在 0<ε<1。",
+      "quantifiers": "对上一条指定的每个最终长度 n 作严格比较。先取 n(1−ε)，再取 2 的实幂，最后把结果用作 c₀ 的实幂指数。",
+      "scope_and_credit": "Bloom–van Doorn 定理 2、§3、附录 A.2 及 OpenAI counting_double_log_order 支持双对数的线性量级。Elsholtz–Planitzer 推论 3(2) 是上界。保存的材料未覆盖这项强下界或其否定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "ε=1 时右侧下界是 c₀，ε>1 时下界介于 1 与 c₀ 之间。两种情况下指数仍由实幂定义。",
+      "clause": "zh-strict-bound",
+      "conclusion": "c₀^(2^(n(1−ε))) < F(n)，与双语的 F(n)>c₀^(2^(n(1−ε))) 是同一严格方向。先得全体 ε 的非严格版本时，取 ε/2 即推出该严格式。",
+      "definitions": "Lean 的内层 Real.rpow 2 使用 (n : ℝ)·(1−ε)，外层 Real.rpow 以 e148VardiLimit 为底，计数嵌入 ℝ。",
+      "dependencies": "双对数给出 ln ln F(n) > n(1−ε)ln 2 + ln ln c₀。结合原书上界，所问等价于归一化双对数趋于 ln 2。",
+      "hypotheses": "底数 2 和 c₀ 都为正，且 c₀>1。长度和误差范围沿用上一条。",
+      "nonvacuity": "n=4 时 (2,3,7,42) 和 (2,3,8,24) 都合格。反复把最大分母 d 换成 d+1 与 d(d+1) 保持严格递增且可从末两项恢复 d，因此 F(n)≥2 对 n≥4 成立。该事实处理 ε≥1，强下界的问题落在 0<ε<1。",
+      "quantifiers": "对上一条指定的每个最终长度 n 作严格比较。先取 n(1−ε)，再取 2 的实幂，最后把结果用作 c₀ 的实幂指数。",
+      "scope_and_credit": "Bloom–van Doorn 定理 2、§3、附录 A.2 及 OpenAI counting_double_log_order 支持双对数的线性量级。Elsholtz–Planitzer 推论 3(2) 是上界。保存的材料未覆盖这项强下界或其否定。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "60811264844318ebd86ec2434b1098946455ed5c496c964fc5032d3b0c08a70f",
+  "repository": "lean4human/L4H-20261215-135457-BE8C-ErdosGrahamStrongerEgyptianFractionCountingLowerBound",
+  "reviewer_operation": "site-review-ggoc27ohqxdoS_NrLDdtEaNxCPWk1XMtgZ_5cIms45o",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "固定原书页图与跨题交接坐标一致。原书明确给定计数对象及候选下界，省略的渐近量词按每个固定正 ε 最终成立展开。采用同段旧下界的严格方向，且用 ε/2 可从相应非严格版本推出严格式。双语稿与 Lean 的计数、极限归一化、量词和两层幂逐项吻合。同版引文把 1980 年原书登记为 original-conjecture。Bloom–van Doorn v1 的定理 2、§3 和附录 A.2，以及 OpenAI 固定提交的 counting_double_log_order，只覆盖双对数的线性量级。§5 讨论比较常数。Elsholtz–Planitzer 的上界把书中 c₀ 的平方用作底数，换底后为 c₀^((2/5+δ)·2^n) 的最终上界，也覆盖严格计数。Erdős Problems 第 148 题索引给出一般估计问及进展。所核引文未提供本子问的完整解答，已保存的文献角色与这一范围一致。",
+  "source_digest": "ef42dc72b3956a9f815f359bd820bb9211cab1d97ab6f8aa89134ee1e120c410",
+  "target_id": "proposition"
+}
